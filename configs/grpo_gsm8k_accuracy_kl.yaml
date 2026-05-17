@@ -1,0 +1,95 @@
+﻿project:
+  output_dir: outputs/sft-grpo-accuracy-kl
+  seed: 42
+
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  load_in_4bit: true
+  torch_dtype: bfloat16
+  trust_remote_code: false
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+data:
+  dataset_name: openai/gsm8k
+  dataset_config: main
+  train_split: train
+  eval_split: test
+  train_size: 1000
+  eval_size: 100
+  seed: 42
+
+trainer:
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  num_generations: 4
+  max_prompt_length: 256
+  max_completion_length: 112
+  learning_rate: 1.0e-6
+  max_steps: 12
+  logging_steps: 2
+  save_steps: 4
+  save_total_limit: 4
+  warmup_ratio: 0.1
+  gradient_checkpointing: true
+  fp16: false
+  bf16: true
+  report_to: auto
+  logging_first_step: true
+  optim: adamw_torch
+  temperature: 0.45
+  top_p: 0.9
+  top_k: 0
+  beta: 0.02
+
+reward:
+  mode: reference_xml
+  weights:
+    correctness_reward: 6.0
+    numeric_distance_reward: 1.5
+    xmlcount_reward: 0.02
+    soft_format_reward: 0.02
+    strict_format_reward: 0.02
+    int_reward: 0.02
+    duplicate_tag_penalty: 0.1
+
+monitoring:
+  backend: swanlab
+  mode: local
+  project: grpo-gsm8k
+  run_name: qwen2.5-0.5b-grpo-accuracy-kl
+
+sft:
+  output_dir: outputs/sft-xml-warmstart-stronger
+  train_size: 1000
+  max_prompt_length: 256
+  max_completion_length: 192
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 8.0e-5
+  max_steps: 300
+  logging_steps: 5
+  save_steps: 50
+  save_total_limit: 3
+  warmup_ratio: 0.05
+  gradient_checkpointing: true
+  fp16: false
+  bf16: true
+  optim: adamw_torch
+
+evaluation:
+  generation_max_new_tokens: 112
+  batch_size: 2
+  do_sample: false
+  temperature: 0.0

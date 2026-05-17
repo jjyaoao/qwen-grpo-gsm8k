@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local environments
+.venv/
+venv/
+env/
+.conda/
+
+# Local experiment state
+.local/
+.tmp/
+outputs/
+wandb/
+runs/
+logs/
+
+# Large model/training artifacts
+checkpoint-*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

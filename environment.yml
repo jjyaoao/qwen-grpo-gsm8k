@@ -1,0 +1,23 @@
+﻿name: grpo-qwen-gsm8k
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - trl==0.24.0
+      - transformers==4.56.2
+      - datasets==4.1.1
+      - accelerate==1.10.1
+      - peft==0.17.1
+      - bitsandbytes==0.48.1
+      - tensorboard==2.20.0
+      - pyyaml==6.0.2
+      - sentencepiece>=0.2.0
+      - protobuf>=4.25.0
+      - safetensors>=0.6.0
+      - evaluate==0.4.6
+      - wandb>=0.22.0
+      - swanlab[dashboard]>=0.5.0
